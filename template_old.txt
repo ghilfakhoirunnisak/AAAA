@@ -1,0 +1,128 @@
+                                    <!-- Ruangan -->
+                                    <div class="row mb-3 align-items-center">
+                                        <label class="col-md-3 col-form-label font-weight-bold text-muted" style="font-size: 13px;">Ruangan</label>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="stations[${rowCount}][id_ruangan]" required>
+                                                <option value="" disabled selected>Pilih Ruangan</option>
+                                                @foreach ($ruangans as $ruangan)
+                                                    <option value="{{ $ruangan->id_ruangan }}">{{ $ruangan->nama_ruangan }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Jenis Penguji -->
+                                    <div class="row mb-3 align-items-center">
+                                        <label class="col-md-3 col-form-label font-weight-bold text-muted" style="font-size: 13px;">Jenis Penguji</label>
+                                        <div class="col-md-9">
+                                            <select class="form-control select-jenis-penguji" name="stations[${rowCount}][jenis_penguji]" required>
+                                                <option value="internal" selected>Internal</option>
+                                                <option value="eksternal">Eksternal</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dosen Penguji -->
+                                    <div class="row mb-3 align-items-start">
+                                        <label class="col-md-3 col-form-label font-weight-bold text-muted" style="font-size: 13px;">Dosen Penguji</label>
+                                        <div class="col-md-9">
+                                            <!-- Internal Dosen Table -->
+                                            <div class="dosen-radio-wrapper dosen-radio-internal">
+                                                <div class="table-responsive" style="max-height: 220px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px;">
+                                                    <table class="table table-sm table-hover mb-0 text-black">
+                                                        <thead class="bg-light sticky-top" style="top: 0;">
+                                                            <tr>
+                                                                <th class="text-center" style="width: 50px; font-size: 12px; background-color: #f8fafc;">Pilih</th>
+                                                                <th style="font-size: 12px; background-color: #f8fafc;">Nama Penguji</th>
+                                                                <th style="font-size: 12px; background-color: #f8fafc;">No. Telepon</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @forelse ($dosens as $dosen)
+                                                                <tr style="cursor: pointer;">
+                                                                    <td class="text-center align-middle">
+                                                                        <input type="radio" class="radio-dosen-internal" name="stations[${rowCount}][id_dosen]" value="{{ $dosen->id_dosen }}" data-nidn="{{ $dosen->nidn }}" data-nama="{{ $dosen->nama_dosen }}" data-email="{{ $dosen->email }}" data-nohp="{{ $dosen->no_hp }}" required style="width: 16px; height: 16px; cursor: pointer;">
+                                                                    </td>
+                                                                    <td class="align-middle">{{ $dosen->nama_dosen }}</td>
+                                                                    <td class="align-middle">{{ $dosen->no_hp ?? '-' }}</td>
+                                                                </tr>
+                                                            @empty
+                                                                <tr>
+                                                                    <td colspan="3" class="text-center text-muted py-3">Tidak ada dosen dengan role Penguji.</td>
+                                                                </tr>
+                                                            @endforelse
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            <!-- External Penguji Table -->
+                                            <div class="dosen-radio-wrapper dosen-radio-eksternal d-none">
+                                                <div class="table-responsive" style="max-height: 220px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px;">
+                                                    <table class="table table-sm table-hover mb-0 text-black">
+                                                        <thead class="bg-light sticky-top" style="top: 0;">
+                                                            <tr>
+                                                                <th class="text-center" style="width: 50px; font-size: 12px; background-color: #f8fafc;">Pilih</th>
+                                                                <th style="font-size: 12px; background-color: #f8fafc;">Nama Penguji</th>
+                                                                <th style="font-size: 12px; background-color: #f8fafc;">No. Telepon</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @forelse ($pengujiEksternals as $pe)
+                                                                <tr style="cursor: pointer;">
+                                                                    <td class="text-center align-middle">
+                                                                        <input type="radio" class="radio-dosen-eksternal" name="stations[${rowCount}][id_penguji_eksternal]" value="{{ $pe->id_penguji_eksternal }}" data-instansi="{{ $pe->instansi }}" data-nama="{{ $pe->nama_penguji_eksternal }}" data-email="{{ $pe->email }}" data-nohp="{{ $pe->no_hp }}" disabled style="width: 16px; height: 16px; cursor: pointer;">
+                                                                    </td>
+                                                                    <td class="align-middle">{{ $pe->nama_penguji_eksternal }}</td>
+                                                                    <td class="align-middle">{{ $pe->no_hp ?? '-' }}</td>
+                                                                </tr>
+                                                            @empty
+                                                                <tr>
+                                                                    <td colspan="3" class="text-center text-muted py-3">Tidak ada penguji eksternal.</td>
+                                                                </tr>
+                                                            @endforelse
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            <!-- Examiner profile info table -->
+                                            <div class="mt-3 dosen-info-table-wrapper d-none">
+                                                <table class="table table-bordered text-black mb-0" style="font-size: 12px; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="width: 35%; font-weight: 600; background-color: #f8fafc; padding: 6px 12px;">NIDN / Instansi</td>
+                                                            <td class="dosen-nidn-val" style="padding: 6px 12px;">-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="font-weight: 600; background-color: #f8fafc; padding: 6px 12px;">Nama Penguji</td>
+                                                            <td class="dosen-nama-val" style="padding: 6px 12px;">-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="font-weight: 600; background-color: #f8fafc; padding: 6px 12px;">Email</td>
+                                                            <td class="dosen-email-val" style="padding: 6px 12px;">-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="font-weight: 600; background-color: #f8fafc; padding: 6px 12px;">No. HP</td>
+                                                            <td class="dosen-nohp-val" style="padding: 6px 12px;">-</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Soal Ujian -->
+                                    <div class="row mb-3 align-items-center">
+                                        <label class="col-md-3 col-form-label font-weight-bold text-muted" style="font-size: 13px;">Soal Ujian</label>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="stations[${rowCount}][id_soal]" required>
+                                                <option value="" disabled selected>Pilih Soal Ujian</option>
+                                                @foreach ($soals as $soal)
+                                                    <option value="{{ $soal->id_soal }}">{{ $soal->judul_tema }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Jenis Ujian -->
